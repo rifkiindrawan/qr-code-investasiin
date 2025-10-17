@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Investasiin App Redirect</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Arial;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      height:100vh; margin:0; text-align:center; padding:1rem;
+      background-color:#fafafa;
+    }
+    h3 { color:#333; margin-bottom:0.5rem; }
+    p { color:#555; }
+    a {
+      color: white; background-color:#00b894; 
+      text-decoration:none; padding:0.7rem 1.5rem; border-radius:8px; 
+      font-weight:600; margin-top:1rem; display:inline-block;
+    }
+  </style>
+</head>
+<body>
+  <h3>Mengarahkan ke toko aplikasi...</h3>
+  <p id="message">Jika tidak otomatis, klik tombol di bawah.</p>
+  <a id="manual" href="#">Buka manual</a>
+
+  <script>
+    (function() {
+      const play = "https://play.google.com/store/search?q=investasiin&c=apps&hl=en";
+      const ios  = "https://apps.apple.com/id/app/investasiin/id1542814071?l=id";
+      const webFallback = "https://www.investasiin.id"; // optional, ubah kalau punya landing page
+
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const manualLink = document.getElementById('manual');
+      const msg = document.getElementById('message');
+
+      if (/android/i.test(ua)) {
+        manualLink.href = play;
+        msg.textContent = "Mengalihkan ke Google Play Store...";
+        window.location.replace(play);
+        return;
+      }
+
+      if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+        manualLink.href = ios;
+        msg.textContent = "Mengalihkan ke App Store...";
+        window.location.replace(ios);
+        return;
+      }
+
+      manualLink.href = webFallback;
+      msg.textContent = "Buka versi web Investasiin.";
+      // window.location.replace(webFallback); // kalau mau auto redirect di desktop
+    })();
+  </script>
+</body>
+</html>
